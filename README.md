@@ -3,7 +3,7 @@
 Guida per montare video con [FilmCraft](https://github.com/storytold/filmcraft) pilotato da Kiro tramite MCP, con un esempio completo di trailer in stile Apple iMovie.
 
 - **Guida interattiva:** <https://sbonanno.github.io/guida-filmcraft-kiro/> (file `index.html`)
-- **Testato con:** FilmCraft 0.20.1 su macOS, Kiro IDE, Python 3
+- **Testato con:** FilmCraft 0.21.0 (e 0.20.1) su macOS, Kiro IDE, Python 3
 - **Restauro di riversamenti Betamax/VHS:** [docs/restauro-betamax.md](docs/restauro-betamax.md), con gli script in [`strumenti/`](strumenti/)
 
 Questo README raccoglie la procedura che ha funzionato davvero, insieme ai problemi incontrati e alle loro soluzioni.
@@ -156,7 +156,7 @@ Ogni richiesta è una riga JSON e deve contenere il campo `token`:
 | Metodo | A cosa serve |
 |---|---|
 | `engine.execute` | Esegue qualunque comando del motore: `{command, params}` |
-| `engine.commands` | Elenca i comandi registrati, oltre 700 nella 0.20.1 |
+| `engine.commands` | Elenca i comandi registrati (748 nella 0.21.0) |
 | `ui.inspect`, `ui.elements`, `ui.screenshot`, `ui.click`… | Stato e controllo dell'interfaccia |
 
 I nomi dei tool MCP, come `project_inspect`, **non** sono metodi del server. Se il bridge li inoltra così come sono, FilmCraft risponde ``unknown method `project_inspect` ``. Il riferimento completo è [docs/control-protocol.md](https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md).
@@ -234,11 +234,22 @@ A1 contiene la colonna sonora, tagliata a 70 s, con 0,5 s di dissolvenza in entr
 
 Trova gli id esatti degli effetti con `effects.list {kind: "VideoTransition"}` e dei preset colore con `lumetri.presets`.
 
-## 6. Altre guide
+## 6. Aggiornare FilmCraft
+
+Prima di installare una nuova versione:
+
+1. **Copia i progetti** `.fcproj`. La 0.21.0 salva i progetti con lo schema 19 (la 0.20.1 usa il 17) e con i percorsi dei media relativi al file di progetto. Un progetto salvato con la 0.21.0 potrebbe non riaprirsi con la versione precedente.
+2. **Tieni la versione precedente**, per esempio duplicandola come `/Applications/FilmCraft-0.20.1.app`, così puoi tornare indietro.
+3. **Controlla il file scaricato** con `SHA256SUMS.txt` della release (`shasum -a 256 -c`) e la firma con `spctl -a -vv /Applications/FilmCraft.app` (deve risultare `Notarized Developer ID`).
+4. Riavvia FilmCraft con il token e prova il bridge con il test della sezione 4.
+
+Il protocollo di controllo della 0.21.0 è lo stesso della 0.20.1: il bridge di questa guida funziona senza modifiche. Nella 0.21.0, `engine.execute` non apre più finestre di dialogo; per esempio `sequence.settings {}` restituisce le impostazioni della sequenza.
+
+## 7. Altre guide
 
 - [Restauro di riversamenti Betamax/VHS](docs/restauro-betamax.md): come togliere neve, schermo blu e righe degli stacchi di pausa, e come sostituire l'audio rovinato con una traccia pulita sincronizzata anche quando il nastro gira a velocità diversa.
 
-## 7. Problemi incontrati e soluzioni
+## 8. Problemi incontrati e soluzioni
 
 | Sintomo | Causa | Soluzione |
 |---|---|---|

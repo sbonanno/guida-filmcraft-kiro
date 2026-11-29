@@ -2,7 +2,7 @@
 
 Questa guida spiega come togliere i difetti lasciati dagli stacchi di pausa di un registratore a nastro e, se disponibile, come sostituire l'audio rovinato con una traccia pulita sincronizzata.
 
-La procedura è stata provata su un video musicale di 2:50 riversato da Betamax (720×480, 25 fps). Comandi e script funzionano con FilmCraft 0.20.1 collegato a Kiro come descritto nel [README](../README.md).
+La procedura è stata provata su un video musicale di 2:50 riversato da Betamax (720×480, 25 fps). Comandi e script sono stati provati con FilmCraft 0.20.1 e 0.21.0 collegato a Kiro come descritto nel [README](../README.md).
 
 ## Il problema
 
@@ -48,7 +48,7 @@ Nel caso provato, la canzone sul nastro era continua anche agli stacchi: durante
 {"id": "file.newSequence", "params": {"name": "Restauro", "fromItem": 1}}
 ```
 
-`fromItem` crea la sequenza con risoluzione e fotogrammi al secondo del file. Per leggere le impostazioni usa `sequence.inspect`. **Non** usare `sequence.settings {}`: nella versione desktop apre la finestra Impostazioni sequenza.
+`fromItem` crea la sequenza con risoluzione e fotogrammi al secondo del file. Per leggere le impostazioni usa `sequence.inspect`, oppure `sequence.settings {}` dalla 0.21.0. Nella 0.20.1 `sequence.settings {}` apriva invece la finestra Impostazioni sequenza nell'app.
 
 ## 2. Trovare gli stacchi
 
