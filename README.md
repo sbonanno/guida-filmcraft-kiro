@@ -4,6 +4,7 @@ Guida per montare video con [FilmCraft](https://github.com/storytold/filmcraft) 
 
 - **Guida interattiva:** <https://sbonanno.github.io/guida-filmcraft-kiro/> (file `index.html`)
 - **Testato con:** FilmCraft 0.20.1 su macOS, Kiro IDE, Python 3
+- **Restauro di riversamenti Betamax/VHS:** [docs/restauro-betamax.md](docs/restauro-betamax.md), con gli script in [`strumenti/`](strumenti/)
 
 Questo README raccoglie la procedura che ha funzionato davvero, insieme ai problemi incontrati e alle loro soluzioni.
 
@@ -233,7 +234,11 @@ A1 contiene la colonna sonora, tagliata a 70 s, con 0,5 s di dissolvenza in entr
 
 Trova gli id esatti degli effetti con `effects.list {kind: "VideoTransition"}` e dei preset colore con `lumetri.presets`.
 
-## 6. Problemi incontrati e soluzioni
+## 6. Altre guide
+
+- [Restauro di riversamenti Betamax/VHS](docs/restauro-betamax.md): come togliere neve, schermo blu e righe degli stacchi di pausa, e come sostituire l'audio rovinato con una traccia pulita sincronizzata anche quando il nastro gira a velocità diversa.
+
+## 7. Problemi incontrati e soluzioni
 
 | Sintomo | Causa | Soluzione |
 |---|---|---|
