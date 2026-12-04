@@ -2,6 +2,8 @@
 
 Questa guida spiega come togliere i difetti lasciati dagli stacchi di pausa di un registratore a nastro e, se disponibile, come sostituire l'audio rovinato con una traccia pulita sincronizzata.
 
+Il metodo completo, compresa la ricostruzione dei buchi audio quando non c'è una traccia pulita, è nel repository [restauro-videocassette](https://github.com/sbonanno/restauro-videocassette).
+
 La procedura è stata provata su un video musicale di 2:50 riversato da Betamax (720×480, 25 fps). Comandi e script sono stati provati con FilmCraft 0.20.1 e 0.21.0 collegato a Kiro come descritto nel [README](../README.md).
 
 ## Il problema

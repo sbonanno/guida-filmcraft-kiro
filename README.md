@@ -4,7 +4,7 @@ Guida per montare video con [FilmCraft](https://github.com/storytold/filmcraft) 
 
 - **Guida interattiva:** <https://sbonanno.github.io/guida-filmcraft-kiro/> (file `index.html`)
 - **Testato con:** FilmCraft 0.21.0 (e 0.20.1) su macOS, Kiro IDE, Python 3
-- **Restauro di riversamenti Betamax/VHS:** [docs/restauro-betamax.md](docs/restauro-betamax.md), con gli script in [`strumenti/`](strumenti/)
+- **Restauro di riversamenti Betamax/VHS:** [docs/restauro-betamax.md](docs/restauro-betamax.md), con gli script in [`strumenti/`](strumenti/). Metodo completo, strumenti e test nel repository [restauro-videocassette](https://github.com/sbonanno/restauro-videocassette)
 
 Questo README raccoglie la procedura che ha funzionato davvero, insieme ai problemi incontrati e alle loro soluzioni.
 
@@ -248,6 +248,7 @@ Il protocollo di controllo della 0.21.0 è lo stesso della 0.20.1: il bridge di 
 ## 7. Altre guide
 
 - [Restauro di riversamenti Betamax/VHS](docs/restauro-betamax.md): come togliere neve, schermo blu e righe degli stacchi di pausa, e come sostituire l'audio rovinato con una traccia pulita sincronizzata anche quando il nastro gira a velocità diversa.
+- [restauro-videocassette](https://github.com/sbonanno/restauro-videocassette): il metodo completo, in un repository separato. Analisi del riversamento, ricostruzione dei buchi audio senza traccia pulita, ritorno al 4:3, strumenti riutilizzabili e test automatici.
 
 ## 8. Problemi incontrati e soluzioni
 
